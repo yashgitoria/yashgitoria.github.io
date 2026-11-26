@@ -1,0 +1,145 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Yash Gitoria Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: poster-size name beside a cutting reel with a live timeline; then the edit bay of work, services, contact. Single dark "colour grade" look. */
+:root{color-scheme:dark;--bg:#061014;--panel:#0d1d24;--line:#1f3a44;--fg:#f1f4f2;--mute:#92aab0;--hot:#ff6a13;--cool:#27d9cb;--ink:#061014;
+--display:Anton,Impact,'Arial Narrow',sans-serif;--body:Manrope,system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+a{color:inherit}:focus-visible{outline:3px solid var(--cool);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;margin:0;line-height:.95}
+h2{font-size:clamp(2.6rem,7vw,4.8rem)}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;flex-wrap:wrap}
+nav b{font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:.04em}
+nav div{display:flex;gap:20px}nav a{text-decoration:none;font-weight:600;font-size:.9rem}nav a:hover{color:var(--cool)}
+.hero{background:radial-gradient(80% 90% at 85% 30%,#ff6a1338,transparent 60%),radial-gradient(70% 80% at 0% 90%,#27d9cb2b,transparent 65%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:48px;align-items:center;padding-block:28px 40px}
+h1{font-size:clamp(4.6rem,14vw,11rem);line-height:.9}
+h1 span{display:block;animation:cut .55s cubic-bezier(.2,.9,.2,1) both}
+h1 span+span{color:var(--hot);animation-delay:.15s}
+@keyframes cut{from{transform:translateX(-40px);clip-path:inset(0 100% 0 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+.role{color:var(--cool);margin:0 0 14px}
+.bio{max-width:54ch;color:#c9d7d9;font-size:1.05rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:13px 24px;font:800 .9rem var(--body);text-decoration:none;text-transform:uppercase;letter-spacing:.05em;border:2px solid var(--fg);background:none;color:var(--fg);cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .15s}
+.btn:not(.main){clip-path:none}
+.btn.main{background:var(--hot);border-color:var(--hot);color:var(--ink)}.btn:hover{transform:translateY(-2px)}
+.reel{width:100%;max-width:330px;justify-self:center}
+.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;margin:10px 0 6px}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;height:22px}
+.timeline i{background:var(--line)}.timeline i.on{background:var(--cool)}
+.timeline b{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--hot);left:0}
+.strip{background:var(--hot);color:var(--ink);font-family:var(--display);font-size:clamp(1.2rem,3vw,1.8rem);text-transform:uppercase;letter-spacing:.05em}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;padding-block:10px}
+section{padding-block:72px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:9px 14px;background:none;color:var(--fg);border:1px solid var(--line);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--cool);color:var(--ink);border-color:var(--cool)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.clip{margin:0;min-width:0}.clip.wide{grid-column:1/-1}
+.screen{position:relative;aspect-ratio:9/16;background:#000;border:1px solid var(--line);overflow:hidden}
+.wide .screen{aspect-ratio:1276/720}
+.screen video{width:100%;height:100%;object-fit:contain;display:block}
+.play{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(transparent 55%,#061014cc);cursor:pointer;display:grid;place-items:center}
+.play::after{content:"";width:72px;height:72px;border-radius:50%;background:var(--hot) ;clip-path:circle();transition:transform .2s}
+.play span{position:absolute;width:0;height:0;border-left:22px solid var(--ink);border-block:14px solid transparent;margin-left:6px;z-index:1}
+.play:hover::after{transform:scale(1.15)}
+figcaption{padding-top:12px}figcaption strong{display:block;font-family:var(--display);font-weight:400;font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em;line-height:1.15}
+.next{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;text-align:center;padding:24px;text-decoration:none;border:2px dashed var(--line);aspect-ratio:9/16;font:400 2.4rem/1.1 var(--display);text-transform:uppercase}
+.next:hover{border-color:var(--hot);color:var(--hot)}
+@media(max-width:560px){.grid .next{display:none}}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.services div{background:var(--panel);padding:28px}
+.services h3{font:400 2rem/1.1 var(--display);text-transform:uppercase;margin:6px 0}.services p{margin:0;color:var(--mute)}
+.tools{display:flex;gap:14px 40px;flex-wrap:wrap;align-items:baseline;margin-top:28px}
+.tools em{font:400 clamp(2rem,5vw,3.4rem)/1 var(--display);font-style:normal;text-transform:uppercase;color:var(--cool)}
+.contact h2{font-size:clamp(3.2rem,11vw,8.5rem)}.contact h2 span{color:var(--hot)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:20px}
+.row>div{min-width:0}.row a.big{font:800 clamp(1.15rem,3.6vw,2rem)/1.3 var(--body);text-decoration:none;overflow-wrap:anywhere;user-select:all}.row a.big:hover{color:var(--cool)}
+.row .btns{margin:0}.row .btn{padding:9px 20px;font-size:.78rem}
+footer{padding-block:32px;margin-top:48px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.services{grid-template-columns:minmax(0,1fr)}.clip{width:100%;max-width:360px;justify-self:center}.clip.wide{max-width:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1 span{animation:none}.btn{transition:none}}
+</style>
+
+<header class="hero" id="top">
+<div class="wrap">
+<nav><b>YASH GITORIA</b><div><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div></nav>
+<div class="hgrid">
+<div>
+<p class="mono role">Video Editor · Reels · YouTube · Copy Editing</p>
+<h1 aria-label="Yash Gitoria"><span>Yash</span><span>Gitoria</span></h1>
+<p class="bio">I'm Yash Gitoria, a video editor who turns raw footage into clean, engaging stories that hold attention. With a focus on sharp cuts, smooth pacing and strong visuals, I help creators and brands make content people want to watch till the end.</p>
+<div class="btns"><a class="btn main" href="#work">Watch my work</a><a class="btn" href="#contact">Hire me</a></div>
+</div>
+<div class="reel">
+<video id="reel" src="media/reel.mp4" poster="media/reel.jpg" muted autoplay loop playsinline aria-label="Showreel of six quick cuts"></video>
+<div class="bar mono"><span>Showreel</span><span id="tc">00:00:00</span></div>
+<div class="timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b id="ph"></b></div>
+</div>
+</div>
+</div>
+</header>
+<div class="strip"><div class="wrap"><span>Sharp cuts</span><span>Smooth pacing</span><span>Strong visuals</span><span>Watch till the end</span></div></div>
+
+<main class="wrap">
+<section id="work">
+<div class="head"><h2>Client work</h2>
+<div class="filters" role="group" aria-label="Filter videos"><button data-f="all" aria-pressed="true">All</button><button data-f="v" aria-pressed="false">Vertical 9:16</button><button data-f="h" aria-pressed="false">Widescreen 16:9</button></div></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="services">
+<div class="head"><h2>What I edit</h2></div>
+<div class="services">
+<div><span class="mono">9:16</span><h3>Instagram Reels</h3><p>Fast, punchy edits with a strong opening and captions that keep thumbs still.</p></div>
+<div><span class="mono">9:16</span><h3>YouTube Shorts</h3><p>Tight vertical stories cut for retention from the first second to the last.</p></div>
+<div><span class="mono">16:9</span><h3>YouTube Long Videos</h3><p>Clear structure and steady pacing so longer videos stay watchable.</p></div>
+<div><span class="mono">Text</span><h3>Copy Editing</h3><p>Clean, correct and readable text for captions, titles and scripts.</p></div>
+</div>
+<div class="tools"><span class="mono">My tools</span><em>Premiere Pro</em><em>CapCut</em></div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Let's make<br><span>the cut</span></h2>
+<p class="bio">Send me your footage and tell me what you want people to feel.</p>
+<div class="row"><div><div class="mono">Email</div><a class="big" href="mailto:gitoriay@gmail.com?subject=Video%20editing%20enquiry">gitoriay@gmail.com</a></div>
+<div class="btns"><button class="btn" data-copy="gitoriay@gmail.com">Copy</button><a class="btn main" href="https://mail.google.com/mail/?view=cm&fs=1&to=gitoriay@gmail.com&su=Video%20editing%20enquiry" target="_blank" rel="noopener">Open Gmail</a></div></div>
+<div class="row"><div><div class="mono">Phone / WhatsApp</div><a class="big" href="tel:+919911669213">+91 99116 69213</a></div>
+<div class="btns"><button class="btn" data-copy="+919911669213">Copy</button><a class="btn main" href="https://wa.me/919911669213?text=Hi%20Yash%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a></div></div>
+</section>
+<footer class="mono">© 2026 Yash Gitoria · Video Editor</footer>
+</main>
+
+<script>
+const work=[
+['car','Volkswagen Delivery Reel','0:31'],
+['clean','Clean Gurgaon Mission','0:47'],
+['felicitation','Felicitation Event Highlights','1:15'],
+['workshop','Polytechnic Manesar Workshop','0:49'],
+['cyber','Cyber Security Session','0:30'],
+['campus','Campus Event Film','0:17',true]];
+const grid=document.getElementById('grid');
+grid.innerHTML=work.map(([id,t,d,w])=>`<figure class="clip${w?' wide':''}" data-t="${w?'h':'v'}"><div class="screen"><video src="media/${id}.mp4" poster="media/${id}.jpg" preload="none" playsinline></video><button class="play" aria-label="Play ${t}"><span></span></button></div><figcaption><strong>${t}</strong><span class="mono">${w?'16:9':'9:16'} · ${d}</span></figcaption></figure>`).join('');
+grid.querySelector('.wide').insertAdjacentHTML('beforebegin','<a class="clip next" data-t="v" href="#contact">Your video next<span class="mono">Get in touch</span></a>');
+const vids=[...grid.querySelectorAll('video')];
+grid.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const v=b.previousElementSibling;b.hidden=true;v.controls=true;v.play().catch(()=>{})});
+vids.forEach(v=>v.addEventListener('play',()=>vids.forEach(o=>o!==v&&o.pause())));
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-f]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+grid.querySelectorAll('.clip').forEach(c=>{c.hidden=b.dataset.f!=='all'&&c.dataset.t!==b.dataset.f;if(c.hidden)c.querySelector('video')?.pause()})});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};
+const fail=()=>{const a=b.closest('.row').querySelector('.big');getSelection().selectAllChildren(a);b.textContent='Selected';};
+navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy).then(done,fail):fail()});
+const reel=document.getElementById('reel'),ph=document.getElementById('ph'),tc=document.getElementById('tc'),segs=document.querySelectorAll('.timeline i');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){reel.autoplay=false;reel.pause();reel.controls=true}
+(function tick(){const t=reel.currentTime,p=t/(reel.duration||9);ph.style.left=p*100+'%';tc.textContent='00:'+String(t|0).padStart(2,'0')+':'+String((t%1*30)|0).padStart(2,'0');segs.forEach((s,i)=>s.classList.toggle('on',i===Math.min(5,p*6|0)));requestAnimationFrame(tick)})();
+</script>
+
+</body></html>
